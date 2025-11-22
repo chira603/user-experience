@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Beacon - Lumi</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-beacon small">
+                <div class="beacon-glow"></div>
+                <span class="logo-text">Lumi</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="campus-pulse.html" class="nav-item">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Campus Pulse</span>
+            </a>
+            <a href="study-groups.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Study Groups</span>
+            </a>
+            <a href="my-beacon.html" class="nav-item active">
+                <i class="fas fa-lightbulb"></i>
+                <span>My Beacon</span>
+            </a>
+            <a href="notifications.html" class="nav-item">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+                <span class="badge">3</span>
+            </a>
+            <a href="analytics.html" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="coming-soon.html" class="nav-item">
+                <i class="fas fa-rocket"></i>
+                <span>Coming Soon</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="https://ui-avatars.com/api/?name=Student+User&background=6366f1&color=fff" alt="User">
+                    <div class="status-indicator online"></div>
+                </div>
+                <div class="user-info">
+                    <div class="user-name">Student User</div>
+                    <div class="user-status">Available</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="page-title-bar">
+                <h2><i class="fas fa-lightbulb"></i> My Beacon</h2>
+                <p>Control your study beacon and track sessions</p>
+            </div>
+            
+            <div class="top-bar-actions">
+                <a href="beacon-setup.html" class="btn btn-sm btn-outline">
+                    <i class="fas fa-cog"></i> Setup Guide
+                </a>
+                <a href="dashboard.html" class="btn btn-sm btn-outline">
+                    <i class="fas fa-arrow-left"></i> Dashboard
+                </a>
+            </div>
+        </header>
+
+        <!-- My Beacon Content -->
+        <div class="dashboard-container">
+            <!-- Beacon Control Center -->
+            <div class="beacon-control-card">
+                <div class="beacon-visual">
+                    <div class="beacon-circle" id="beaconCircle">
+                        <div class="beacon-inner">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="beacon-pulse"></div>
+                        <div class="beacon-pulse delay-1"></div>
+                        <div class="beacon-pulse delay-2"></div>
+                    </div>
+                    <div class="beacon-status" id="beaconStatus">
+                        <span class="status-dot offline"></span>
+                        <span class="status-text">Beacon Offline</span>
+                    </div>
+                </div>
+
+                <div class="beacon-controls">
+                    <div class="beacon-info">
+                        <h3>Beacon Control</h3>
+                        <p>Activate your beacon to let others know you're studying</p>
+                    </div>
+
+                    <div class="subject-selector" id="subjectSelector" style="display: none;">
+                        <label>Currently Studying:</label>
+                        <div class="subject-buttons">
+                            <button class="subject-btn" data-subject="Math" data-color="#10b981">
+                                <i class="fas fa-calculator"></i> Math
+                            </button>
+                            <button class="subject-btn" data-subject="Physics" data-color="#3b82f6">
+                                <i class="fas fa-atom"></i> Physics
+                            </button>
+                            <button class="subject-btn" data-subject="CS" data-color="#8b5cf6">
+                                <i class="fas fa-code"></i> CS
+                            </button>
+                            <button class="subject-btn" data-subject="Chemistry" data-color="#f59e0b">
+                                <i class="fas fa-flask"></i> Chemistry
+                            </button>
+                            <button class="subject-btn" data-subject="Biology" data-color="#ec4899">
+                                <i class="fas fa-dna"></i> Biology
+                            </button>
+                            <button class="subject-btn" data-subject="Other" data-color="#6366f1">
+                                <i class="fas fa-book"></i> Other
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="session-timer" id="sessionTimer" style="display: none;">
+                        <div class="timer-display">
+                            <i class="fas fa-clock"></i>
+                            <span id="timerDisplay">00:00:00</span>
+                        </div>
+                        <div class="timer-label">Session Duration</div>
+                    </div>
+
+                    <div class="beacon-action-buttons">
+                        <button class="btn btn-lg btn-success" id="activateBeacon">
+                            <i class="fas fa-power-off"></i> Activate Beacon
+                        </button>
+                        <button class="btn btn-lg btn-danger" id="deactivateBeacon" style="display: none;">
+                            <i class="fas fa-stop"></i> End Session
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid" style="margin-top: 2rem;">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Current Streak</div>
+                        <div class="stat-value" id="currentStreak">7 days</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Total Study Time</div>
+                        <div class="stat-value" id="totalTime">42h 30m</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Sessions This Week</div>
+                        <div class="stat-value" id="weekSessions">12</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Achievement Points</div>
+                        <div class="stat-value" id="points">850</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Sessions -->
+            <div class="card" style="margin-top: 2rem;">
+                <div class="card-header">
+                    <h3><i class="fas fa-history"></i> Recent Sessions</h3>
+                    <button class="btn btn-sm btn-outline" id="viewAllSessions">
+                        View All
+                    </button>
+                </div>
+                <div class="sessions-list" id="sessionsList">
+                    <!-- Sessions will be generated by JS -->
+                </div>
+            </div>
+
+            <!-- Study Preferences -->
+            <div class="card" style="margin-top: 2rem;">
+                <div class="card-header">
+                    <h3><i class="fas fa-sliders-h"></i> Beacon Preferences</h3>
+                </div>
+                <div class="preferences-form">
+                    <div class="pref-item">
+                        <div class="pref-info">
+                            <label>Auto-activate beacon when I start studying</label>
+                            <p class="pref-desc">Automatically turn on your beacon based on your schedule</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="autoActivate">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="pref-item">
+                        <div class="pref-info">
+                            <label>Allow others to join my study sessions</label>
+                            <p class="pref-desc">Let nearby students see and join your study sessions</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="allowJoin" checked>
+                            <span class="toggle-slider"></span>
+                        </div>
+                    </div>
+                    <div class="pref-item">
+                        <div class="pref-info">
+                            <label>Send break reminders</label>
+                            <p class="pref-desc">Get notified to take breaks every 50 minutes</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="breakReminders" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="pref-item">
+                        <div class="pref-info">
+                            <label>Visibility range</label>
+                            <p class="pref-desc">How far others can see your beacon</p>
+                        </div>
+                        <select class="form-input" id="visibilityRange">
+                            <option value="same-room">Same Room Only</option>
+                            <option value="same-floor">Same Floor</option>
+                            <option value="same-building" selected>Same Building</option>
+                            <option value="campus-wide">Campus Wide</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Session Summary Modal -->
+    <div class="modal" id="sessionSummaryModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-chart-line"></i> Session Summary</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="sessionSummaryBody">
+                <!-- Content loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/my-beacon.js"></script>
+</body>
+</html>

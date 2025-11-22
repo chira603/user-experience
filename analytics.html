@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Lumi</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-beacon small">
+                <div class="beacon-glow"></div>
+                <span class="logo-text">Lumi</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="campus-pulse.html" class="nav-item">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Campus Pulse</span>
+            </a>
+            <a href="study-groups.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Study Groups</span>
+            </a>
+            <a href="my-beacon.html" class="nav-item">
+                <i class="fas fa-lightbulb"></i>
+                <span>My Beacon</span>
+            </a>
+            <a href="notifications.html" class="nav-item">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+                <span class="badge">3</span>
+            </a>
+            <a href="analytics.html" class="nav-item active">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="coming-soon.html" class="nav-item">
+                <i class="fas fa-rocket"></i>
+                <span>Coming Soon</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="https://ui-avatars.com/api/?name=Student+User&background=6366f1&color=fff" alt="User">
+                    <div class="status-indicator online"></div>
+                </div>
+                <div class="user-info">
+                    <div class="user-name">Student User</div>
+                    <div class="user-status">Available</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="page-title-bar">
+                <h2><i class="fas fa-chart-line"></i> Analytics</h2>
+                <p>Track your study progress and insights</p>
+            </div>
+            
+            <div class="top-bar-actions">
+                <div class="time-range-selector">
+                    <button class="time-btn active" data-range="week">Week</button>
+                    <button class="time-btn" data-range="month">Month</button>
+                    <button class="time-btn" data-range="year">Year</button>
+                </div>
+                <button class="btn btn-sm btn-primary" id="exportData">
+                    <i class="fas fa-download"></i> Export
+                </button>
+                <a href="dashboard.html" class="btn btn-sm btn-outline">
+                    <i class="fas fa-arrow-left"></i> Dashboard
+                </a>
+            </div>
+        </header>
+
+        <!-- Analytics Content -->
+        <div class="dashboard-container">
+            <!-- Key Metrics -->
+            <div class="stats-grid" style="margin-bottom: 2rem;">
+                <div class="stat-card clickable" onclick="showDetailedChart('time')">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Study Time This Week</div>
+                        <div class="stat-value" id="weeklyTime">12.5 hrs</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 23% vs last week
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card clickable" onclick="showDetailedChart('sessions')">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Sessions Completed</div>
+                        <div class="stat-value" id="sessionCount">18</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 5 more than last week
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card clickable" onclick="showDetailedChart('streak')">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Current Streak</div>
+                        <div class="stat-value" id="streakDays">7 days</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-fire"></i> Personal best!
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card clickable" onclick="showDetailedChart('avg')">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Avg Session Length</div>
+                        <div class="stat-value" id="avgSession">42 min</div>
+                        <div class="stat-change neutral">
+                            <i class="fas fa-minus"></i> Same as last week
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Charts -->
+            <div class="analytics-grid">
+                <!-- Study Time Chart -->
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-area"></i> Study Time Trend</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item">
+                                <span class="legend-dot" style="background: #6366f1;"></span>
+                                Study Time
+                            </span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="studyTimeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Subject Distribution -->
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-pie"></i> Subject Distribution</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="subjectChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Insights -->
+            <div class="card" style="margin-top: 2rem;">
+                <div class="card-header">
+                    <h3><i class="fas fa-lightbulb"></i> Performance Insights</h3>
+                </div>
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <div class="insight-icon success">
+                            <i class="fas fa-thumbs-up"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Peak Productivity</h4>
+                            <p>Your most productive time is <strong>2:00 PM - 5:00 PM</strong>. You complete 60% of your study time during these hours.</p>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Break Frequency</h4>
+                            <p>You're taking breaks only <strong>30% of the time</strong>. Consider the Pomodoro technique for better focus.</p>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon info">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Favorite Study Spot</h4>
+                            <p>You study most often at <strong>Main Library</strong> (45% of sessions). Try exploring other zones for variety!</p>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon success">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Consistency Score</h4>
+                            <p>You've maintained a <strong>7-day streak</strong>! Keep going to reach the 14-day milestone.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject Performance -->
+            <div class="card" style="margin-top: 2rem;">
+                <div class="card-header">
+                    <h3><i class="fas fa-book-open"></i> Subject Performance</h3>
+                </div>
+                <div class="subject-performance-list" id="subjectPerformance">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Achievements & Badges -->
+            <div class="card" style="margin-top: 2rem;">
+                <div class="card-header">
+                    <h3><i class="fas fa-award"></i> Recent Achievements</h3>
+                    <a href="#" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="achievements-grid" id="achievementsGrid">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/analytics.js"></script>
+</body>
+</html>

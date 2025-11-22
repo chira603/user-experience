@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Lumi</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-beacon small">
+                <div class="beacon-glow"></div>
+                <span class="logo-text">Lumi</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="campus-pulse.html" class="nav-item">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Campus Pulse</span>
+            </a>
+            <a href="study-groups.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Study Groups</span>
+            </a>
+            <a href="my-beacon.html" class="nav-item">
+                <i class="fas fa-lightbulb"></i>
+                <span>My Beacon</span>
+            </a>
+            <a href="notifications.html" class="nav-item">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+                <span class="badge">3</span>
+            </a>
+            <a href="analytics.html" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="coming-soon.html" class="nav-item">
+                <i class="fas fa-rocket"></i>
+                <span>Coming Soon</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="https://ui-avatars.com/api/?name=Student+User&background=6366f1&color=fff" alt="User">
+                    <div class="status-indicator online"></div>
+                </div>
+                <div class="user-info">
+                    <div class="user-name">Student User</div>
+                    <div class="user-status">Available</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search subjects, students, or locations...">
+            </div>
+            
+            <div class="top-bar-actions">
+                <button class="icon-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <button class="icon-btn">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <a href="index.html" class="btn btn-sm btn-outline">
+                    <i class="fas fa-home"></i> Home
+                </a>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-container">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <h1>Welcome back! 👋</h1>
+                    <p>Let's make today's study session productive and collaborative</p>
+                </div>
+                <div class="quick-status">
+                    <div class="status-card">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <div class="status-label">Current Time</div>
+                            <div class="status-value" id="current-time">--:--</div>
+                        </div>
+                    </div>
+                    <div class="status-card">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <div class="status-label">Students Online</div>
+                            <div class="status-value">47</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beacon Control Panel -->
+            <div class="card beacon-control-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-lightbulb"></i> My Beacon Status</h3>
+                    <button class="btn btn-sm btn-primary" id="syncBeaconBtn">
+                        <i class="fas fa-sync-alt"></i> Sync Device
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="beacon-control-grid">
+                        <div class="beacon-preview">
+                            <div class="beacon-device" id="virtualBeacon">
+                                <div class="beacon-ring" id="beaconRing"></div>
+                                <div class="beacon-core"></div>
+                            </div>
+                            <div class="beacon-label" id="beaconLabel">Not Set</div>
+                        </div>
+
+                        <div class="beacon-settings">
+                            <div class="form-group">
+                                <label>Current Activity</label>
+                                <select class="form-control" id="subjectSelect">
+                                    <option value="">Select a subject...</option>
+                                    <option value="calculus">MA 101 - Calculus</option>
+                                    <option value="thermo">ES 202 - Thermodynamics</option>
+                                    <option value="ds">CS 201 - Data Structures</option>
+                                    <option value="python">CS 101 - Python Programming</option>
+                                    <option value="physics">PH 101 - Physics I</option>
+                                    <option value="chemistry">CH 101 - Chemistry</option>
+                                    <option value="reading">General Reading</option>
+                                    <option value="project">Project Work</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Status Mode</label>
+                                <div class="status-buttons">
+                                    <button class="status-btn green" data-status="open">
+                                        <span class="status-dot green"></span>
+                                        Open Study
+                                    </button>
+                                    <button class="status-btn blue" data-status="looking">
+                                        <span class="status-dot blue"></span>
+                                        Looking for Group
+                                    </button>
+                                    <button class="status-btn red" data-status="focus">
+                                        <span class="status-dot red"></span>
+                                        Deep Work
+                                    </button>
+                                    <button class="status-btn yellow" data-status="break">
+                                        <span class="status-dot yellow"></span>
+                                        Taking Break
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="beacon-actions">
+                                <button class="btn btn-success" id="activateBeacon">
+                                    <i class="fas fa-power-off"></i> Activate Beacon
+                                </button>
+                                <button class="btn btn-danger" id="deactivateBeacon" style="display: none;">
+                                    <i class="fas fa-power-off"></i> Deactivate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="beacon-info">
+                        <div class="info-item">
+                            <i class="fas fa-wifi"></i>
+                            <span>Bluetooth: <strong>Connected</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-battery-three-quarters"></i>
+                            <span>Battery: <strong>87%</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-signal"></i>
+                            <span>Signal: <strong>Excellent</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Column Layout -->
+            <div class="dashboard-grid">
+                <!-- Campus Pulse Map -->
+                <div class="card campus-pulse-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-map-marked-alt"></i> Campus Pulse</h3>
+                        <div class="pulse-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="library">Library</button>
+                            <button class="filter-btn" data-filter="hostels">Hostels</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="campus-map">
+                            <div class="map-zone library" data-zone="library">
+                                <div class="zone-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="zone-info">
+                                    <h4>Central Library</h4>
+                                    <div class="activity-indicators">
+                                        <div class="activity-dot high"></div>
+                                        <span class="activity-count">12 active</span>
+                                    </div>
+                                    <div class="subject-tags">
+                                        <span class="tag">Calculus (4)</span>
+                                        <span class="tag">Physics (3)</span>
+                                        <span class="tag">CS (5)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="map-zone hostel" data-zone="hostel-aibaan">
+                                <div class="zone-icon">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                <div class="zone-info">
+                                    <h4>Aibaan Hostel</h4>
+                                    <div class="activity-indicators">
+                                        <div class="activity-dot medium"></div>
+                                        <span class="activity-count">8 active</span>
+                                    </div>
+                                    <div class="subject-tags">
+                                        <span class="tag">Data Structures (3)</span>
+                                        <span class="tag">Thermo (5)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="map-zone hostel" data-zone="mini-library">
+                                <div class="zone-icon">
+                                    <i class="fas fa-book-reader"></i>
+                                </div>
+                                <div class="zone-info">
+                                    <h4>Mini Library</h4>
+                                    <div class="activity-indicators">
+                                        <div class="activity-dot high"></div>
+                                        <span class="activity-count">15 active</span>
+                                    </div>
+                                    <div class="subject-tags">
+                                        <span class="tag">Mixed Subjects (15)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="map-zone canteen" data-zone="sainath">
+                                <div class="zone-icon">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                                <div class="zone-info">
+                                    <h4>Sainath Canteen</h4>
+                                    <div class="activity-indicators">
+                                        <div class="activity-dot low"></div>
+                                        <span class="activity-count">5 active</span>
+                                    </div>
+                                    <div class="subject-tags">
+                                        <span class="tag">Casual Study (5)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <div class="activity-dot high"></div>
+                                <span>High Activity (10+)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="activity-dot medium"></div>
+                                <span>Medium (5-10)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="activity-dot low"></div>
+                                <span>Low (1-5)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Study Groups -->
+                <div class="card study-groups-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-users"></i> Nearby Study Groups</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="study-groups-list">
+                            <div class="study-group-item">
+                                <div class="group-header">
+                                    <div class="group-avatar-stack">
+                                        <img src="https://ui-avatars.com/api/?name=Rohan+S&background=3b82f6&color=fff" alt="">
+                                        <img src="https://ui-avatars.com/api/?name=Priya+M&background=8b5cf6&color=fff" alt="">
+                                        <span class="avatar-count">+2</span>
+                                    </div>
+                                    <div class="group-info">
+                                        <h4>Calculus Study Group</h4>
+                                        <p>MA 101 - Chapter 5</p>
+                                    </div>
+                                    <div class="group-status">
+                                        <span class="status-dot green pulse"></span>
+                                    </div>
+                                </div>
+                                <div class="group-meta">
+                                    <span><i class="fas fa-map-marker-alt"></i> Central Library, Table 4</span>
+                                    <span><i class="fas fa-clock"></i> Started 30 min ago</span>
+                                </div>
+                                <button class="btn btn-sm btn-primary join-btn">
+                                    <i class="fas fa-sign-in-alt"></i> Join Group
+                                </button>
+                            </div>
+
+                            <div class="study-group-item">
+                                <div class="group-header">
+                                    <div class="group-avatar-stack">
+                                        <img src="https://ui-avatars.com/api/?name=Arjun+K&background=ec4899&color=fff" alt="">
+                                        <img src="https://ui-avatars.com/api/?name=Sneha+P&background=10b981&color=fff" alt="">
+                                    </div>
+                                    <div class="group-info">
+                                        <h4>Data Structures Practice</h4>
+                                        <p>CS 201 - Trees & Graphs</p>
+                                    </div>
+                                    <div class="group-status">
+                                        <span class="status-dot blue pulse"></span>
+                                    </div>
+                                </div>
+                                <div class="group-meta">
+                                    <span><i class="fas fa-map-marker-alt"></i> Aibaan Common Room</span>
+                                    <span><i class="fas fa-clock"></i> Started 15 min ago</span>
+                                </div>
+                                <button class="btn btn-sm btn-primary join-btn">
+                                    <i class="fas fa-sign-in-alt"></i> Join Group
+                                </button>
+                            </div>
+
+                            <div class="study-group-item">
+                                <div class="group-header">
+                                    <div class="group-avatar-stack">
+                                        <img src="https://ui-avatars.com/api/?name=Rahul+V&background=f59e0b&color=fff" alt="">
+                                    </div>
+                                    <div class="group-info">
+                                        <h4>Thermodynamics Help</h4>
+                                        <p>ES 202 - Looking for partner</p>
+                                    </div>
+                                    <div class="group-status">
+                                        <span class="status-dot blue pulse"></span>
+                                    </div>
+                                </div>
+                                <div class="group-meta">
+                                    <span><i class="fas fa-map-marker-alt"></i> Mini Library</span>
+                                    <span><i class="fas fa-clock"></i> Just started</span>
+                                </div>
+                                <button class="btn btn-sm btn-primary join-btn">
+                                    <i class="fas fa-sign-in-alt"></i> Join Group
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Study Partners</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">24.5h</div>
+                        <div class="stat-label">This Week</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">156</div>
+                        <div class="stat-label">Karma Points</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card activity-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                    <a href="#" class="view-all-link">View All</a>
+                </div>
+                <div class="card-body">
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon green">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>You joined</strong> Calculus Study Group</p>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon blue">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>Beacon activated</strong> for Data Structures</p>
+                                <span class="activity-time">4 hours ago</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon purple">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>Achievement unlocked:</strong> Collaboration Champion</p>
+                                <span class="activity-time">Yesterday</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Proximity Match Modal -->
+    <div class="modal" id="proximityModal">
+        <div class="modal-content match-modal">
+            <div class="modal-close">&times;</div>
+            <div class="match-animation">
+                <div class="beacon-match beacon-1"></div>
+                <div class="beacon-match beacon-2"></div>
+                <div class="connection-pulse"></div>
+            </div>
+            <h2>🎉 Match Found!</h2>
+            <p>A compatible study partner is nearby</p>
+            <div class="match-info">
+                <img src="https://ui-avatars.com/api/?name=Study+Buddy&background=6366f1&color=fff" alt="">
+                <div>
+                    <h4>Student studying MA 101 - Calculus</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> ~8 meters away</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary">Send Nudge</button>
+                <button class="btn btn-outline">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

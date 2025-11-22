@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Groups - Lumi</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-beacon small">
+                <div class="beacon-glow"></div>
+                <span class="logo-text">Lumi</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="campus-pulse.html" class="nav-item">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Campus Pulse</span>
+            </a>
+            <a href="study-groups.html" class="nav-item active">
+                <i class="fas fa-users"></i>
+                <span>Study Groups</span>
+            </a>
+            <a href="my-beacon.html" class="nav-item">
+                <i class="fas fa-lightbulb"></i>
+                <span>My Beacon</span>
+            </a>
+            <a href="notifications.html" class="nav-item">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+                <span class="badge">3</span>
+            </a>
+            <a href="analytics.html" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="coming-soon.html" class="nav-item">
+                <i class="fas fa-rocket"></i>
+                <span>Coming Soon</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="https://ui-avatars.com/api/?name=Student+User&background=6366f1&color=fff" alt="User">
+                    <div class="status-indicator online"></div>
+                </div>
+                <div class="user-info">
+                    <div class="user-name">Student User</div>
+                    <div class="user-status">Available</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="page-title-bar">
+                <h2><i class="fas fa-users"></i> Study Groups</h2>
+                <p>Find and join collaborative study sessions</p>
+            </div>
+            
+            <div class="top-bar-actions">
+                <button class="btn btn-primary" id="createGroupBtn">
+                    <i class="fas fa-plus"></i> Create Group
+                </button>
+                <a href="dashboard.html" class="btn btn-sm btn-outline">
+                    <i class="fas fa-arrow-left"></i> Dashboard
+                </a>
+            </div>
+        </header>
+
+        <!-- Study Groups Content -->
+        <div class="dashboard-container">
+            <!-- My Active Groups -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-header">
+                    <h3><i class="fas fa-star"></i> My Active Groups</h3>
+                    <span class="badge-count">2 Active</span>
+                </div>
+                <div class="my-groups-list" id="myGroupsList">
+                    <!-- My groups will be generated here -->
+                </div>
+            </div>
+
+            <!-- Filter and Search -->
+            <div class="filters-bar">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="groupSearch" placeholder="Search groups by subject or topic...">
+                </div>
+                <div class="filter-chips">
+                    <button class="filter-chip active" data-subject="all">All Subjects</button>
+                    <button class="filter-chip" data-subject="Math">Math</button>
+                    <button class="filter-chip" data-subject="Physics">Physics</button>
+                    <button class="filter-chip" data-subject="CS">Computer Science</button>
+                    <button class="filter-chip" data-subject="Chemistry">Chemistry</button>
+                    <button class="filter-chip" data-subject="Biology">Biology</button>
+                </div>
+            </div>
+
+            <!-- Available Study Groups -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-users-between-lines"></i> Available Study Groups</h3>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="groups-grid" id="groupsGrid">
+                    <!-- Groups will be generated by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Group Modal -->
+    <div class="modal" id="createGroupModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Create Study Group</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createGroupForm">
+                    <div class="form-group">
+                        <label>Group Name</label>
+                        <input type="text" class="form-input" placeholder="e.g., Calculus Problem Solving" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <select class="form-input" required>
+                            <option value="">Select subject...</option>
+                            <option value="Math">Mathematics</option>
+                            <option value="Physics">Physics</option>
+                            <option value="CS">Computer Science</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Biology">Biology</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Economics">Economics</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <select class="form-input" required>
+                            <option value="">Select location...</option>
+                            <option value="Main Library">Main Library</option>
+                            <option value="Study Hall A">Study Hall A</option>
+                            <option value="Study Hall B">Study Hall B</option>
+                            <option value="CS Lab">CS Lab</option>
+                            <option value="Cafe Lounge">Cafe Lounge</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Start Time</label>
+                            <input type="time" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Duration (hours)</label>
+                            <input type="number" class="form-input" min="1" max="8" value="2" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Max Participants</label>
+                        <input type="number" class="form-input" min="2" max="20" value="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea class="form-input" rows="3" placeholder="What will you study? Any specific topics?"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Group</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group Details Modal -->
+    <div class="modal" id="groupDetailsModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 id="groupDetailsTitle">Group Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="groupDetailsBody">
+                <!-- Content loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/study-groups.js"></script>
+</body>
+</html>

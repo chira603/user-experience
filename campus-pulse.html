@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Pulse - Lumi</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-beacon small">
+                <div class="beacon-glow"></div>
+                <span class="logo-text">Lumi</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="campus-pulse.html" class="nav-item active">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Campus Pulse</span>
+            </a>
+            <a href="study-groups.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Study Groups</span>
+            </a>
+            <a href="my-beacon.html" class="nav-item">
+                <i class="fas fa-lightbulb"></i>
+                <span>My Beacon</span>
+            </a>
+            <a href="notifications.html" class="nav-item">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+                <span class="badge">3</span>
+            </a>
+            <a href="analytics.html" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="coming-soon.html" class="nav-item">
+                <i class="fas fa-rocket"></i>
+                <span>Coming Soon</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="https://ui-avatars.com/api/?name=Student+User&background=6366f1&color=fff" alt="User">
+                    <div class="status-indicator online"></div>
+                </div>
+                <div class="user-info">
+                    <div class="user-name">Student User</div>
+                    <div class="user-status">Available</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="page-title-bar">
+                <h2><i class="fas fa-map-marked-alt"></i> Campus Pulse</h2>
+                <p>Real-time study activity across campus</p>
+            </div>
+            
+            <div class="top-bar-actions">
+                <button class="icon-btn" id="refreshPulse">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+                <button class="icon-btn">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <a href="dashboard.html" class="btn btn-sm btn-outline">
+                    <i class="fas fa-arrow-left"></i> Dashboard
+                </a>
+            </div>
+        </header>
+
+        <!-- Campus Pulse Content -->
+        <div class="dashboard-container">
+            <!-- Live Stats Banner -->
+            <div class="stats-grid" style="margin-bottom: 2rem;">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Active Students</div>
+                        <div class="stat-value" id="activeStudents">127</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Hot Zones</div>
+                        <div class="stat-value" id="hotZones">8</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Most Popular</div>
+                        <div class="stat-value" id="topLocation">Library</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Top Subject</div>
+                        <div class="stat-value" id="topSubject">Math</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Campus Map -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-header">
+                    <h3><i class="fas fa-map"></i> Interactive Campus Map</h3>
+                    <div class="card-actions">
+                        <button class="btn btn-sm btn-primary" id="viewFullMap">
+                            <i class="fas fa-expand"></i> Full Screen
+                        </button>
+                    </div>
+                </div>
+                <div class="campus-map-container">
+                    <div class="campus-map" id="campusMap">
+                        <!-- Map will be generated by JS -->
+                    </div>
+                    <div class="map-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #10b981;"></span>
+                            <span>High Activity</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #f59e0b;"></span>
+                            <span>Medium Activity</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #6366f1;"></span>
+                            <span>Low Activity</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #64748b;"></span>
+                            <span>No Activity</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study Zones Grid -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-location-dot"></i> Live Study Zones</h3>
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" data-filter="all">All Zones</button>
+                        <button class="filter-btn" data-filter="busy">Busy</button>
+                        <button class="filter-btn" data-filter="moderate">Moderate</button>
+                        <button class="filter-btn" data-filter="quiet">Quiet</button>
+                    </div>
+                </div>
+                <div class="zones-grid" id="zonesGrid">
+                    <!-- Zones will be generated by JS -->
+                </div>
+            </div>
+
+            <!-- Real-time Activity Feed -->
+            <div class="card" style="margin-top: 2rem;">
+                <div class="card-header">
+                    <h3><i class="fas fa-stream"></i> Real-time Activity Feed</h3>
+                    <span class="live-indicator">
+                        <span class="pulse-dot"></span>
+                        LIVE
+                    </span>
+                </div>
+                <div class="activity-feed" id="activityFeed">
+                    <!-- Activity items will be generated by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Zone Details Modal -->
+    <div class="modal" id="zoneModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3 id="zoneModalTitle">Zone Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="zoneModalBody">
+                <!-- Content loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/campus-pulse.js"></script>
+</body>
+</html>

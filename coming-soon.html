@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon - Lumi Features</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .coming-soon-hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coming-soon-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .countdown-timer {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: var(--dark-card);
+            padding: 2rem 2.5rem;
+            border-radius: 1rem;
+            border: 2px solid var(--primary);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            min-width: 120px;
+        }
+
+        .countdown-value {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .countdown-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .feature-card-soon {
+            background: var(--dark-card);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card-soon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+
+        .feature-card-soon:hover::before {
+            opacity: 0.1;
+        }
+
+        .feature-card-soon:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        .feature-card-soon > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-icon-soon {
+            width: 80px;
+            height: 80px;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-status.in-development {
+            background: rgba(251, 191, 36, 0.1);
+            color: var(--warning);
+        }
+
+        .feature-status.planned {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--secondary);
+        }
+
+        .feature-progress {
+            margin-top: 1.5rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 1rem;
+            transition: width 1s ease;
+        }
+
+        .newsletter-section {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(139, 92, 246, 0.05));
+            padding: 4rem 2rem;
+            border-radius: 2rem;
+            text-align: center;
+            margin: 4rem 0;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 2rem auto 0;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: var(--dark-card);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .roadmap-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .roadmap-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            transform: translateX(-50%);
+        }
+
+        .roadmap-item {
+            display: flex;
+            align-items: center;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .roadmap-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .roadmap-content {
+            flex: 1;
+            max-width: 45%;
+            background: var(--dark-card);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .roadmap-content:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .roadmap-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 4px var(--dark-bg), 0 0 0 6px var(--primary);
+            z-index: 2;
+        }
+
+        .roadmap-date {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: -2.5rem;
+            background: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .social-proof {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .proof-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--dark-card);
+            border-radius: 1rem;
+        }
+
+        .proof-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @media (max-width: 768px) {
+            .countdown-timer {
+                gap: 1rem;
+            }
+
+            .countdown-item {
+                padding: 1.5rem 1.5rem;
+                min-width: 100px;
+            }
+
+            .countdown-value {
+                font-size: 2rem;
+            }
+
+            .roadmap-timeline::before {
+                left: 20px;
+            }
+
+            .roadmap-item,
+            .roadmap-item:nth-child(even) {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 60px;
+            }
+
+            .roadmap-content {
+                max-width: 100%;
+            }
+
+            .roadmap-dot {
+                left: 20px;
+            }
+
+            .roadmap-date {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <div class="beacon-logo"></div>
+                    <span>Lumi</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="coming-soon.html" class="active">Coming Soon</a>
+                <a href="start.html">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="coming-soon-hero">
+        <div class="hero-content">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🚀</div>
+            <h1 class="gradient-text" style="font-size: 3.5rem; margin-bottom: 1rem;">
+                Exciting Features Coming Soon
+            </h1>
+            <p style="font-size: 1.25rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem;">
+                We're building the future of collaborative studying. Here's what's next for Lumi.
+            </p>
+
+            <!-- Countdown Timer -->
+            <div class="countdown-timer" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+
+            <p style="color: var(--text-muted); font-size: 0.875rem;">
+                Next major release: <strong style="color: var(--primary);">December 15, 2025</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 4rem 2rem;">
+        <!-- Social Proof -->
+        <div class="social-proof">
+            <div class="proof-card">
+                <div class="proof-number">500+</div>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Beta Testers</p>
+            </div>
+            <div class="proof-card">
+                <div class="proof-number">2,000+</div>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Study Sessions</p>
+            </div>
+            <div class="proof-card">
+                <div class="proof-number">50+</div>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Active Groups</p>
+            </div>
+            <div class="proof-card">
+                <div class="proof-number">98%</div>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Satisfaction</p>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <section style="margin: 6rem 0;">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 1rem;">
+                    What's Coming Next
+                </h2>
+                <p style="color: var(--text-secondary); font-size: 1.1rem; max-width: 700px; margin: 0 auto;">
+                    Features currently in development or planned for upcoming releases
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature 1: AI Study Assistant -->
+                <div class="feature-card-soon">
+                    <div class="feature-icon-soon">🤖</div>
+                    <span class="feature-status in-development">
+                        <span class="pulse-dot"></span>
+                        In Development - 75%
+                    </span>
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.5rem;">
+                        AI Study Assistant
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Personalized AI tutor that answers questions, creates study plans, and adapts to your learning style.
+                    </p>
+                    <div class="feature-progress">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span style="font-size: 0.875rem; color: var(--text-muted);">Progress</span>
+                            <span style="font-size: 0.875rem; color: var(--primary); font-weight: 600;">75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    <ul style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        <li>✓ GPT-4 integration</li>
+                        <li>✓ Subject-specific knowledge</li>
+                        <li>⏳ Voice interaction</li>
+                        <li>⏳ Progress tracking</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 2: Virtual Study Rooms -->
+                <div class="feature-card-soon">
+                    <div class="feature-icon-soon">🎥</div>
+                    <span class="feature-status in-development">
+                        <span class="pulse-dot"></span>
+                        In Development - 60%
+                    </span>
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.5rem;">
+                        Virtual Study Rooms
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Video conferencing rooms for remote collaboration with shared whiteboards and screen sharing.
+                    </p>
+                    <div class="feature-progress">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span style="font-size: 0.875rem; color: var(--text-muted);">Progress</span>
+                            <span style="font-size: 0.875rem; color: var(--primary); font-weight: 600;">60%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                    <ul style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        <li>✓ WebRTC video calls</li>
+                        <li>✓ Screen sharing</li>
+                        <li>⏳ Collaborative whiteboard</li>
+                        <li>⏳ Recording & playback</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 3: Gamification & Rewards -->
+                <div class="feature-card-soon">
+                    <div class="feature-icon-soon">🎮</div>
+                    <span class="feature-status in-development">
+                        <span class="pulse-dot"></span>
+                        In Development - 85%
+                    </span>
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.5rem;">
+                        Gamification & Rewards
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Earn badges, climb leaderboards, and unlock achievements for your study habits and helping others.
+                    </p>
+                    <div class="feature-progress">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span style="font-size: 0.875rem; color: var(--text-muted);">Progress</span>
+                            <span style="font-size: 0.875rem; color: var(--primary); font-weight: 600;">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <ul style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        <li>✓ Achievement badges</li>
+                        <li>✓ Daily challenges</li>
+                        <li>✓ Leaderboards</li>
+                        <li>⏳ Reward redemption</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 4: Smart Calendar Integration -->
+                <div class="feature-card-soon">
+                    <div class="feature-icon-soon">📅</div>
+                    <span class="feature-status planned">
+                        <span class="pulse-dot" style="background: var(--secondary);"></span>
+                        Planned - Q1 2026
+                    </span>
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.5rem;">
+                        Smart Calendar Integration
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Sync with Google Calendar, auto-schedule study sessions, and get smart reminders based on your availability.
+                    </p>
+                    <div class="feature-progress">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span style="font-size: 0.875rem; color: var(--text-muted);">Progress</span>
+                            <span style="font-size: 0.875rem; color: var(--secondary); font-weight: 600;">15%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 15%; background: linear-gradient(90deg, var(--secondary), var(--primary));"></div>
+                        </div>
+                    </div>
+                    <ul style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        <li>⏳ Google Calendar sync</li>
+                        <li>⏳ Auto-scheduling</li>
+                        <li>⏳ Smart reminders</li>
+                        <li>⏳ Conflict detection</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 5: Pomodoro Timer Plus -->
+                <div class="feature-card-soon">
+                    <div class="feature-icon-soon">⏱️</div>
+                    <span class="feature-status planned">
+                        <span class="pulse-dot" style="background: var(--secondary);"></span>
+                        Planned - Q1 2026
+                    </span>
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.5rem;">
+                        Pomodoro Timer Plus
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Advanced focus timer with customizable intervals, background music, and productivity insights.
+                    </p>
+                    <div class="feature-progress">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span style="font-size: 0.875rem; color: var(--text-muted);">Progress</span>
+                            <span style="font-size: 0.875rem; color: var(--secondary); font-weight: 600;">20%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 20%; background: linear-gradient(90deg, var(--secondary), var(--primary));"></div>
+                        </div>
+                    </div>
+                    <ul style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        <li>⏳ Customizable intervals</li>
+                        <li>⏳ Focus music library</li>
+                        <li>⏳ Break suggestions</li>
+                        <li>⏳ Session analytics</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 6: Physical Beacon Hardware -->
+                <div class="feature-card-soon">
+                    <div class="feature-icon-soon">📡</div>
+                    <span class="feature-status planned">
+                        <span class="pulse-dot" style="background: var(--secondary);"></span>
+                        Planned - Q2 2026
+                    </span>
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.5rem;">
+                        Physical Beacon Device
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Actual Bluetooth beacon hardware that syncs with the app for real-world study status broadcasting.
+                    </p>
+                    <div class="feature-progress">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span style="font-size: 0.875rem; color: var(--text-muted);">Progress</span>
+                            <span style="font-size: 0.875rem; color: var(--secondary); font-weight: 600;">10%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 10%; background: linear-gradient(90deg, var(--secondary), var(--primary));"></div>
+                        </div>
+                    </div>
+                    <ul style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        <li>⏳ BLE 5.0 connectivity</li>
+                        <li>⏳ 30-day battery life</li>
+                        <li>⏳ LED status indicators</li>
+                        <li>⏳ Compact design</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 7: Study Material Library -->
+                <div class="feature-card-soon">
+                    <div class="feature-icon-soon">📚</div>
+                    <span class="feature-status planned">
+                        <span class="pulse-dot" style="background: var(--secondary);"></span>
+                        Planned - Q2 2026
+                    </span>
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.5rem;">
+                        Study Material Library
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Upload, organize, and share study materials, notes, and resources with your study groups.
+                    </p>
+                    <div class="feature-progress">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span style="font-size: 0.875rem; color: var(--text-muted);">Progress</span>
+                            <span style="font-size: 0.875rem; color: var(--secondary); font-weight: 600;">5%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 5%; background: linear-gradient(90deg, var(--secondary), var(--primary));"></div>
+                        </div>
+                    </div>
+                    <ul style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        <li>⏳ Cloud storage (5GB free)</li>
+                        <li>⏳ File sharing</li>
+                        <li>⏳ PDF annotation</li>
+                        <li>⏳ Search & organize</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 8: Mobile Apps -->
+                <div class="feature-card-soon">
+                    <div class="feature-icon-soon">📱</div>
+                    <span class="feature-status planned">
+                        <span class="pulse-dot" style="background: var(--secondary);"></span>
+                        Planned - Q3 2026
+                    </span>
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.5rem;">
+                        Native Mobile Apps
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Dedicated iOS and Android apps with push notifications, offline mode, and native performance.
+                    </p>
+                    <div class="feature-progress">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span style="font-size: 0.875rem; color: var(--text-muted);">Progress</span>
+                            <span style="font-size: 0.875rem; color: var(--secondary); font-weight: 600;">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%; background: linear-gradient(90deg, var(--secondary), var(--primary));"></div>
+                        </div>
+                    </div>
+                    <ul style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        <li>⏳ iOS app (App Store)</li>
+                        <li>⏳ Android app (Play Store)</li>
+                        <li>⏳ Push notifications</li>
+                        <li>⏳ Offline mode</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 9: Analytics Export -->
+                <div class="feature-card-soon">
+                    <div class="feature-icon-soon">📊</div>
+                    <span class="feature-status in-development">
+                        <span class="pulse-dot"></span>
+                        In Development - 40%
+                    </span>
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.5rem;">
+                        Advanced Analytics Export
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Export your study data as PDF reports, track long-term trends, and get personalized productivity insights.
+                    </p>
+                    <div class="feature-progress">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span style="font-size: 0.875rem; color: var(--text-muted);">Progress</span>
+                            <span style="font-size: 0.875rem; color: var(--primary); font-weight: 600;">40%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%;"></div>
+                        </div>
+                    </div>
+                    <ul style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        <li>✓ PDF report generation</li>
+                        <li>⏳ CSV data export</li>
+                        <li>⏳ Monthly summaries</li>
+                        <li>⏳ Trend analysis</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap Timeline -->
+        <section style="margin: 6rem 0;">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 1rem;">
+                    Development Roadmap
+                </h2>
+                <p style="color: var(--text-secondary); font-size: 1.1rem;">
+                    Our timeline for bringing these features to life
+                </p>
+            </div>
+
+            <div class="roadmap-timeline">
+                <div class="roadmap-item">
+                    <div class="roadmap-date">December 2025</div>
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <h3 style="color: var(--primary); margin-bottom: 0.75rem;">Phase 1: Core AI Features</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            AI Study Assistant, Advanced Analytics, and Gamification system launch
+                        </p>
+                        <ul style="color: var(--text-muted); font-size: 0.9rem;">
+                            <li>✓ AI tutor integration</li>
+                            <li>✓ Badge system</li>
+                            <li>✓ PDF export</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-date">Q1 2026</div>
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <h3 style="color: var(--success); margin-bottom: 0.75rem;">Phase 2: Collaboration Tools</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Virtual study rooms with video, calendar integration, and Pomodoro timer
+                        </p>
+                        <ul style="color: var(--text-muted); font-size: 0.9rem;">
+                            <li>Video conferencing</li>
+                            <li>Smart scheduling</li>
+                            <li>Focus timer</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-date">Q2 2026</div>
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <h3 style="color: var(--warning); margin-bottom: 0.75rem;">Phase 3: Hardware & Storage</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Physical beacon device launch and cloud storage for study materials
+                        </p>
+                        <ul style="color: var(--text-muted); font-size: 0.9rem;">
+                            <li>Beacon hardware beta</li>
+                            <li>5GB cloud storage</li>
+                            <li>File sharing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-date">Q3 2026</div>
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <h3 style="color: var(--info); margin-bottom: 0.75rem;">Phase 4: Mobile & Beyond</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Native mobile apps for iOS and Android with offline support
+                        </p>
+                        <ul style="color: var(--text-muted); font-size: 0.9rem;">
+                            <li>iOS app release</li>
+                            <li>Android app release</li>
+                            <li>Offline mode</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📬</div>
+            <h2 style="color: var(--text-primary); font-size: 2rem; margin-bottom: 1rem;">
+                Stay in the Loop
+            </h2>
+            <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem;">
+                Get notified when new features launch, receive beta access invitations, and stay updated on our progress.
+            </p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input 
+                    type="email" 
+                    class="newsletter-input" 
+                    placeholder="Enter your email address"
+                    required
+                >
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-bell"></i> Notify Me
+                </button>
+            </form>
+            <p style="color: var(--text-muted); font-size: 0.875rem; margin-top: 1rem;">
+                Join <strong style="color: var(--primary);">500+</strong> students already on the waitlist
+            </p>
+        </section>
+
+        <!-- Request Feature Section -->
+        <section style="text-align: center; margin: 4rem 0; padding: 3rem; background: var(--dark-card); border-radius: 1.5rem;">
+            <h3 style="color: var(--text-primary); font-size: 1.75rem; margin-bottom: 1rem;">
+                Have a Feature Request?
+            </h3>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                We'd love to hear your ideas! Your feedback helps us build features that matter most to students.
+            </p>
+            <a href="mailto:feedback@lumi.study?subject=Feature Request" class="btn btn-outline">
+                <i class="fas fa-lightbulb"></i> Submit Your Idea
+            </a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: var(--dark-card); padding: 3rem 2rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="container">
+            <div class="logo" style="margin-bottom: 1rem;">
+                <div class="beacon-logo"></div>
+                <span>Lumi</span>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                Building the future of collaborative studying
+            </p>
+            <div style="display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 1.5rem;">
+                <a href="#" style="color: var(--text-secondary); transition: color 0.3s;">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" style="color: var(--text-secondary); transition: color 0.3s;">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" style="color: var(--text-secondary); transition: color 0.3s;">
+                    <i class="fab fa-discord"></i>
+                </a>
+                <a href="#" style="color: var(--text-secondary); transition: color 0.3s;">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.875rem;">
+                &copy; 2025 Lumi. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/coming-soon.js"></script>
+</body>
+</html>

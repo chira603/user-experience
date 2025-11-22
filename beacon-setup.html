@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beacon Setup - Lumi</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .setup-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: var(--spacing-2xl) var(--spacing-md);
+        }
+        
+        .setup-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .setup-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-2xl);
+            position: relative;
+        }
+        
+        .setup-progress::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 0;
+        }
+        
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-sm);
+            z-index: 1;
+            background: var(--dark-bg);
+            padding: 0 var(--spacing-sm);
+        }
+        
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--dark-card);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            transition: var(--transition-normal);
+        }
+        
+        .step-circle.active {
+            background: var(--gradient-primary);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .step-circle.completed {
+            background: var(--beacon-green);
+            border-color: var(--beacon-green);
+        }
+        
+        .step-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+        
+        .setup-card {
+            background: var(--dark-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .setup-step {
+            display: none;
+        }
+        
+        .setup-step.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .setup-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: space-between;
+            margin-top: var(--spacing-xl);
+        }
+        
+        .device-visual {
+            background: var(--dark-bg);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-xl);
+            text-align: center;
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .device-visual .beacon-3d {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+        }
+        
+        .instruction-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        
+        .instruction-list li {
+            counter-increment: step-counter;
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .instruction-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            width: 2rem;
+            height: 2rem;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        .bluetooth-scan {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--beacon-blue);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-lg);
+            text-align: center;
+        }
+        
+        .scanning-animation {
+            width: 100px;
+            height: 100px;
+            margin: var(--spacing-md) auto;
+            border: 4px solid rgba(59, 130, 246, 0.2);
+            border-top-color: var(--beacon-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .device-list {
+            margin-top: var(--spacing-md);
+        }
+        
+        .device-item {
+            background: var(--dark-bg);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .device-item:hover {
+            border-color: var(--primary);
+        }
+        
+        .success-checkmark {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto var(--spacing-lg);
+            background: var(--beacon-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            animation: scaleIn 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo-beacon">
+                    <div class="beacon-glow"></div>
+                    <span class="logo-text">Lumi</span>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="beacon-setup.html" class="btn-primary">Setup Beacon</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="setup-container" style="margin-top: 100px;">
+        <div class="setup-header">
+            <h1>Setup Your Lumi Beacon</h1>
+            <p class="section-subtitle">Follow these simple steps to pair and configure your beacon</p>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="setup-progress">
+            <div class="progress-step">
+                <div class="step-circle active" id="step1-circle">1</div>
+                <div class="step-label">Power On</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle" id="step2-circle">2</div>
+                <div class="step-label">Connect</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle" id="step3-circle">3</div>
+                <div class="step-label">Configure</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle" id="step4-circle">4</div>
+                <div class="step-label">Test</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle" id="step5-circle">5</div>
+                <div class="step-label">Complete</div>
+            </div>
+        </div>
+
+        <!-- Step 1: Power On -->
+        <div class="setup-card setup-step active" id="step1">
+            <h2><i class="fas fa-power-off"></i> Step 1: Power On Your Beacon</h2>
+            <p>Let's start by turning on your Lumi Beacon device.</p>
+            
+            <div class="device-visual">
+                <div class="beacon-3d">
+                    <div class="beacon-ring green pulse"></div>
+                    <div class="beacon-core"></div>
+                </div>
+                <p style="margin-top: var(--spacing-md); color: var(--text-muted);">
+                    Your beacon should glow briefly when powered on
+                </p>
+            </div>
+
+            <ul class="instruction-list">
+                <li>Locate the power button on the bottom of your beacon</li>
+                <li>Press and hold for 2 seconds until the LED ring lights up</li>
+                <li>The beacon will glow white, indicating it's in pairing mode</li>
+                <li>If the battery is low, charge it using the USB-C cable first</li>
+            </ul>
+
+            <div class="setup-actions">
+                <button class="btn btn-outline" disabled>
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button class="btn btn-primary" onclick="nextStep(2)">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: Connect via Bluetooth -->
+        <div class="setup-card setup-step" id="step2">
+            <h2><i class="fas fa-bluetooth"></i> Step 2: Connect via Bluetooth</h2>
+            <p>We'll now pair your beacon with this device using Bluetooth.</p>
+            
+            <div class="bluetooth-scan">
+                <h3>Scanning for nearby beacons...</h3>
+                <div class="scanning-animation"></div>
+                <p style="color: var(--text-muted);">Make sure Bluetooth is enabled on your device</p>
+            </div>
+
+            <div class="device-list">
+                <h4 style="margin-bottom: var(--spacing-md);">Available Devices:</h4>
+                <div class="device-item">
+                    <div>
+                        <strong>Lumi-Beacon-A7F2</strong>
+                        <div style="font-size: 0.875rem; color: var(--text-muted);">Signal: Excellent</div>
+                    </div>
+                    <button class="btn btn-sm btn-primary">Connect</button>
+                </div>
+                <div class="device-item">
+                    <div>
+                        <strong>Lumi-Beacon-B3E9</strong>
+                        <div style="font-size: 0.875rem; color: var(--text-muted);">Signal: Good</div>
+                    </div>
+                    <button class="btn btn-sm btn-outline">Connect</button>
+                </div>
+            </div>
+
+            <div style="margin-top: var(--spacing-lg); padding: var(--spacing-md); background: rgba(239, 68, 68, 0.1); border-left: 3px solid #ef4444; border-radius: var(--radius-sm);">
+                <strong>Troubleshooting:</strong>
+                <ul style="margin-top: var(--spacing-xs); padding-left: var(--spacing-lg);">
+                    <li>Don't see your beacon? Make sure it's powered on and in pairing mode</li>
+                    <li>Try moving closer to the beacon</li>
+                    <li>Restart Bluetooth on your device</li>
+                </ul>
+            </div>
+
+            <div class="setup-actions">
+                <button class="btn btn-outline" onclick="previousStep(1)">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button class="btn btn-primary" onclick="nextStep(3)">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: Configure Settings -->
+        <div class="setup-card setup-step" id="step3">
+            <h2><i class="fas fa-cog"></i> Step 3: Configure Your Beacon</h2>
+            <p>Personalize your beacon settings and preferences.</p>
+
+            <div style="margin-top: var(--spacing-lg);">
+                <div class="form-group">
+                    <label>Beacon Name</label>
+                    <input type="text" class="form-control" placeholder="My Study Beacon" value="Lumi-Beacon-A7F2">
+                </div>
+
+                <div class="form-group">
+                    <label>Default Brightness</label>
+                    <input type="range" class="form-control" min="10" max="100" value="80">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--text-muted);">
+                        <span>Dim</span>
+                        <span>Bright</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Vibration Alerts</label>
+                    <div style="display: flex; gap: var(--spacing-md);">
+                        <label style="display: flex; align-items: center; gap: var(--spacing-xs); cursor: pointer;">
+                            <input type="radio" name="vibration" value="on" checked>
+                            <span>On</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: var(--spacing-xs); cursor: pointer;">
+                            <input type="radio" name="vibration" value="off">
+                            <span>Off</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Auto Sleep Timer</label>
+                    <select class="form-control">
+                        <option value="15">15 minutes</option>
+                        <option value="30" selected>30 minutes</option>
+                        <option value="60">1 hour</option>
+                        <option value="120">2 hours</option>
+                        <option value="0">Never</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>WiFi Network (Optional)</label>
+                    <select class="form-control">
+                        <option value="">Select WiFi Network...</option>
+                        <option value="IITGN-Student">IITGN-Student</option>
+                        <option value="IITGN-Campus">IITGN-Campus</option>
+                    </select>
+                    <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: var(--spacing-xs);">
+                        Connecting to WiFi enables mesh networking and remote updates
+                    </p>
+                </div>
+            </div>
+
+            <div class="setup-actions">
+                <button class="btn btn-outline" onclick="previousStep(2)">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button class="btn btn-primary" onclick="nextStep(4)">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 4: Test Your Beacon -->
+        <div class="setup-card setup-step" id="step4">
+            <h2><i class="fas fa-flask"></i> Step 4: Test Your Beacon</h2>
+            <p>Let's make sure everything works perfectly!</p>
+
+            <div style="margin-top: var(--spacing-lg);">
+                <h3>Interactive Tests</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-md); margin-top: var(--spacing-md);">
+                    <div style="background: var(--dark-bg); padding: var(--spacing-lg); border-radius: var(--radius-md); text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">🟢</div>
+                        <h4>Color Test</h4>
+                        <button class="btn btn-sm btn-success" style="margin-top: var(--spacing-sm);">Test Green</button>
+                    </div>
+
+                    <div style="background: var(--dark-bg); padding: var(--spacing-lg); border-radius: var(--radius-md); text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">📳</div>
+                        <h4>Vibration Test</h4>
+                        <button class="btn btn-sm btn-primary" style="margin-top: var(--spacing-sm);">Test Vibration</button>
+                    </div>
+
+                    <div style="background: var(--dark-bg); padding: var(--spacing-lg); border-radius: var(--radius-md); text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">🔄</div>
+                        <h4>Rotation Test</h4>
+                        <p style="font-size: 0.875rem; color: var(--text-muted);">Rotate the dial to test</p>
+                    </div>
+
+                    <div style="background: var(--dark-bg); padding: var(--spacing-lg); border-radius: var(--radius-md); text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">👆</div>
+                        <h4>Touch Test</h4>
+                        <p style="font-size: 0.875rem; color: var(--text-muted);">Tap the top surface</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: var(--spacing-lg); padding: var(--spacing-md); background: rgba(16, 185, 129, 0.1); border-left: 3px solid var(--beacon-green); border-radius: var(--radius-sm);">
+                    <strong><i class="fas fa-check-circle"></i> All tests passed!</strong>
+                    <p style="margin: 0; margin-top: var(--spacing-xs); color: var(--text-secondary);">
+                        Your beacon is working correctly and ready to use.
+                    </p>
+                </div>
+            </div>
+
+            <div class="setup-actions">
+                <button class="btn btn-outline" onclick="previousStep(3)">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button class="btn btn-primary" onclick="nextStep(5)">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 5: Complete -->
+        <div class="setup-card setup-step" id="step5">
+            <div style="text-align: center;">
+                <div class="success-checkmark">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2>🎉 Setup Complete!</h2>
+                <p style="font-size: 1.25rem; color: var(--text-secondary); max-width: 600px; margin: var(--spacing-md) auto;">
+                    Your Lumi Beacon is now configured and ready to help you find study partners.
+                </p>
+
+                <div style="background: var(--dark-bg); padding: var(--spacing-xl); border-radius: var(--radius-md); margin-top: var(--spacing-xl); max-width: 600px; margin-left: auto; margin-right: auto;">
+                    <h3>Quick Tips to Get Started</h3>
+                    <ul style="text-align: left; margin-top: var(--spacing-md);">
+                        <li style="margin-bottom: var(--spacing-sm);">
+                            <strong>Set your status:</strong> Rotate the dial to change between study modes
+                        </li>
+                        <li style="margin-bottom: var(--spacing-sm);">
+                            <strong>Find partners:</strong> Your beacon will pulse when someone nearby is studying the same subject
+                        </li>
+                        <li style="margin-bottom: var(--spacing-sm);">
+                            <strong>Stay charged:</strong> Charge your beacon when the light dims
+                        </li>
+                        <li style="margin-bottom: var(--spacing-sm);">
+                            <strong>Respect the red:</strong> When you see a red beacon, don't interrupt
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="setup-actions" style="justify-content: center; margin-top: var(--spacing-xl);">
+                    <a href="dashboard.html" class="btn btn-large btn-primary">
+                        <i class="fas fa-rocket"></i> Go to Dashboard
+                    </a>
+                    <a href="index.html" class="btn btn-large btn-outline">
+                        <i class="fas fa-home"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+
+        function nextStep(step) {
+            // Hide current step
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep}-circle`).classList.remove('active');
+            document.getElementById(`step${currentStep}-circle`).classList.add('completed');
+            document.getElementById(`step${currentStep}-circle`).innerHTML = '<i class="fas fa-check"></i>';
+            
+            // Show next step
+            currentStep = step;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            document.getElementById(`step${currentStep}-circle`).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function previousStep(step) {
+            // Hide current step
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep}-circle`).classList.remove('active');
+            
+            // Show previous step
+            currentStep = step;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            document.getElementById(`step${currentStep}-circle`).classList.remove('completed');
+            document.getElementById(`step${currentStep}-circle`).classList.add('active');
+            document.getElementById(`step${currentStep}-circle`).textContent = currentStep;
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Test button handlers
+        document.addEventListener('click', function(e) {
+            if (e.target.textContent === 'Test Green') {
+                alert('✓ Green light test successful! Your beacon should glow green.');
+            } else if (e.target.textContent === 'Test Vibration') {
+                if (navigator.vibrate) {
+                    navigator.vibrate([200, 100, 200]);
+                }
+                alert('✓ Vibration test successful!');
+            } else if (e.target.textContent === 'Connect') {
+                e.target.textContent = 'Connected';
+                e.target.classList.remove('btn-primary', 'btn-outline');
+                e.target.classList.add('btn-success');
+                e.target.disabled = true;
+                setTimeout(() => {
+                    alert('✓ Beacon connected successfully!');
+                }, 500);
+            }
+        });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>

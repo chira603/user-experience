@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Start - Lumi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .link-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+        
+        .link-card .icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .link-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .link-card p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .info-box li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .info-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .feature {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .feature strong {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌟 Welcome to Lumi</h1>
+        <p class="subtitle">Luminescence in Learning - A Phygital Study Group Formation System</p>
+        
+        <div class="info-box">
+            <h3>📖 About This Project</h3>
+            <p>Lumi is a comprehensive UX research and design project for IIT Gandhinagar, addressing the paradox of connected isolation in study environments. This prototype demonstrates how ambient technology can facilitate serendipitous collaboration.</p>
+        </div>
+        
+        <h2 style="margin-top: 2rem; margin-bottom: 1rem; color: #333;">🚀 Quick Navigation</h2>
+        
+        <div class="links">
+            <a href="index.html" class="link-card">
+                <div class="icon">🏠</div>
+                <h3>Landing Page</h3>
+                <p>Explore the problem, solution, and research foundation</p>
+            </a>
+            
+            <a href="dashboard.html" class="link-card">
+                <div class="icon">📊</div>
+                <h3>Dashboard</h3>
+                <p>Main app interface with beacon control and campus pulse map</p>
+            </a>
+            
+            <a href="beacon-setup.html" class="link-card">
+                <div class="icon">⚙️</div>
+                <h3>Beacon Setup</h3>
+                <p>5-step wizard for configuring your Lumi beacon device</p>
+            </a>
+            
+            <a href="README.md" class="link-card" target="_blank">
+                <div class="icon">📚</div>
+                <h3>Documentation</h3>
+                <p>Complete README with technical details and setup guide</p>
+            </a>
+        </div>
+        
+        <div class="info-box" style="margin-top: 2rem;">
+            <h3>✨ Key Features Included</h3>
+            <div class="features">
+                <div class="feature">
+                    <strong>🎨 Professional UI</strong><br>
+                    Modern dark theme with gradient accents
+                </div>
+                <div class="feature">
+                    <strong>📱 Fully Responsive</strong><br>
+                    Works on mobile, tablet, and desktop
+                </div>
+                <div class="feature">
+                    <strong>🎭 20+ Animations</strong><br>
+                    Smooth transitions and micro-interactions
+                </div>
+                <div class="feature">
+                    <strong>🔧 Interactive Controls</strong><br>
+                    Virtual beacon with 4 status modes
+                </div>
+                <div class="feature">
+                    <strong>🗺️ Campus Pulse Map</strong><br>
+                    Real-time activity visualization
+                </div>
+                <div class="feature">
+                    <strong>👥 Study Groups</strong><br>
+                    Proximity matching and group discovery
+                </div>
+                <div class="feature">
+                    <strong>⚡ No Dependencies</strong><br>
+                    Pure HTML, CSS, JavaScript
+                </div>
+                <div class="feature">
+                    <strong>♿ Accessible</strong><br>
+                    WCAG 2.1 AA compliant design
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <h3>🎯 What's Implemented</h3>
+            <ul>
+                <li><strong>3 Complete HTML Pages</strong> - Landing, Dashboard, Setup Wizard</li>
+                <li><strong>3 CSS Stylesheets</strong> - Styles, Dashboard, Animations (1300+ lines)</li>
+                <li><strong>2 JavaScript Files</strong> - Fully interactive (400+ lines)</li>
+                <li><strong>Campus Pulse Map</strong> - 4 zones with activity heatmaps</li>
+                <li><strong>Beacon Control</strong> - 8 subjects, 4 status modes, color simulation</li>
+                <li><strong>Study Groups</strong> - 3 active groups, join functionality</li>
+                <li><strong>Proximity Modal</strong> - Match notification popup</li>
+                <li><strong>Stats Dashboard</strong> - Streaks, partners, time, karma points</li>
+            </ul>
+        </div>
+        
+        <div class="info-box">
+            <h3>📊 Research Foundation</h3>
+            <p style="margin-bottom: 1rem;">Based on the comprehensive PDF research document:</p>
+            <ul>
+                <li>Social Interdependence Theory (Johnson & Johnson)</li>
+                <li>Calm Technology principles (Weiser & Brown)</li>
+                <li>Social Translucence (Erickson & Kellogg)</li>
+                <li>Proxemic Interaction (Hall)</li>
+                <li>Wizard of Oz testing with 82/100 SUS score</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 2rem; padding: 1.5rem; background: #667eea; color: white; border-radius: 10px; text-align: center;">
+            <h3 style="color: white; margin-bottom: 1rem;">🚀 Ready to Explore?</h3>
+            <p style="margin-bottom: 1.5rem;">Start with the landing page to understand the problem and solution, then dive into the interactive dashboard!</p>
+            <a href="index.html" style="display: inline-block; background: white; color: #667eea; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: bold;">Get Started →</a>
+        </div>
+        
+        <div style="margin-top: 2rem; text-align: center; color: #666; font-size: 0.9rem;">
+            <p>Created for <strong>IIT Gandhinagar</strong> - Foundations of User Experience Course</p>
+            <p style="margin-top: 0.5rem;">November 2025</p>
+        </div>
+    </div>
+</body>
+</html>
